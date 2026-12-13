@@ -1,33 +1,14 @@
 
 package gestiohotels_exerciciavaluable;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
-/**
- * EXERCICI: Gestió de Reserves d'Hotel (Mòdul de Programació — DAM)
- *
- * Esquelet inicial. Implementa TOTA la lògica dins d'aquesta classe
- * (o en altres classes del mateix paquet, sempre que aquesta sigui la
- * classe principal amb el mètode main).
- *
- * IMPORTANT: no canvies el nom del paquet, el nom del fitxer ni el nom
- * de la classe: les proves automàtiques ho requereixen.
- */
+
 
 public class GestioReservesHotel {
 
-    // TODO: constants del sistema
-    //  - Capacitat inicial: Estàndard = 30, Suite = 20, Deluxe = 10
-    //  - IVA = 21 (%)
 
-    // TODO: estructures de dades (HashMap, ArrayList...) per a
-    //  - Preus habitacions: Estàndard 50€, Suite 100€, Deluxe 150€
-    //  - Preus serveis: Esmorzar 10€, Gimnàs 15€, Spa 20€, Piscina 25€
-    //  - Disponibilitat per tipus d'habitació
-    //  - Reserves (clau = codi de reserva de 3 dígits)
-    // Constants
 
     private static final int IVA = 21;
 
@@ -35,7 +16,7 @@ public class GestioReservesHotel {
     private static final int CAPACITAT_SUITE = 20;
     private static final int CAPACITAT_DELUXE = 10;
 
-    // Estructures de dades
+
     private static HashMap<String, Integer> preusHabitacions = new HashMap<>();
     private static HashMap<String, Integer> preusServeis = new HashMap<>();
     private static HashMap<String, Integer> disponibilitat = new HashMap<>();
@@ -43,7 +24,7 @@ public class GestioReservesHotel {
 
     private static Scanner teclat;
 
-    // Inicialitzar preus i disponibilitat
+
     public static void inicialitzarPreus() {
 
         preusHabitacions.put("Estàndard", 50);
@@ -60,19 +41,16 @@ public class GestioReservesHotel {
         disponibilitat.put("Deluxe", CAPACITAT_DELUXE);
     }
 
-    // Programa principal
+
     public static void main(String[] args) {
 
-         // TODO: bucle amb el menú de 6 opcions fins que l'usuari triï 6 (Sortir)   
+
         inicialitzarPreus();
-    // TODO: implementa, com a mínim, aquestes funcions:
-    //  inicialitzarPreus(), mostrarMenu(), gestionarOpcio(int),
-    //  reservarHabitacio(), alliberarHabitacio(), consultarDisponibilitat(),
-    //  obtindreReserva(), obtindreReservaPerTipus(), calcularPreuTotal(),
-    //  generarCodiReserva()
+
         teclat = new Scanner(System.in);
 
         int opcio = 0;
+
 
         while (opcio != 6) {
 
@@ -89,7 +67,7 @@ public class GestioReservesHotel {
         teclat.close();
     }
 
-    // Mostrar menú
+
     public static void mostrarMenu() {
 
         System.out.println("\n===== Gestió de Reserves d'Hotel =====");
@@ -101,7 +79,7 @@ public class GestioReservesHotel {
         System.out.println("6. Sortir");
     }
 
-    // Gestionar opcions
+
     public static void gestionarOpcio(int opcio) {
 
         switch (opcio) {
@@ -138,7 +116,7 @@ public class GestioReservesHotel {
         }
     }
 
-    // Generar un codi de reserva de tres xifres
+
     public static String generarCodiReserva() {
 
         int codi;
@@ -150,7 +128,7 @@ public class GestioReservesHotel {
         return String.valueOf(codi);
     }
 
-    // Calcular el preu total amb IVA
+
     public static double calcularPreuTotal(String tipusHabitacio,
                                            ArrayList<String> serveis) {
 
@@ -168,7 +146,7 @@ public class GestioReservesHotel {
     // Reservar una habitació
     public static void reservarHabitacio() {
 
-        System.out.println("\nTipus d'habitació:");
+        System.out.println("Tipus d'habitació:");
         System.out.println("1. Estàndard - 50 €");
         System.out.println("2. Suite - 100 €");
         System.out.println("3. Deluxe - 150 €");
@@ -319,7 +297,7 @@ public class GestioReservesHotel {
         }
     }
 
-    // Consultar les dades d'una reserva
+
     public static void consultarReserva() {
 
         System.out.print("Introdueix el codi de reserva: ");
@@ -334,7 +312,7 @@ public class GestioReservesHotel {
             System.out.println("Habitació: " + reserva.getTipusHabitacio());
             System.out.println("Serveis: " + reserva.getServeis());
             System.out.printf("Preu total: %.2f €%n",
-                              reserva.getPreuTotal());
+            reserva.getPreuTotal());
 
         } else {
 
@@ -342,7 +320,7 @@ public class GestioReservesHotel {
         }
     }
 
-    // Consultar reserves per tipus d'habitació
+
     public static void consultarReservesPerTipus() {
 
         System.out.println("\n===== Reserves per tipus =====");
@@ -357,7 +335,7 @@ public class GestioReservesHotel {
         mostrarReservesPerTipus("Deluxe");
     }
 
-    // Mostrar les reserves d'un tipus concret
+
     public static void mostrarReservesPerTipus(String tipus) {
 
         boolean trobada = false;
@@ -382,7 +360,7 @@ public class GestioReservesHotel {
     }
 }
 
-// Classe Reserva
+
 class Reserva {
 
     private String codi;
