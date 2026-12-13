@@ -122,7 +122,7 @@ public class GestioReservesHotel {
         int codi;
 
         do {
-            codi = (int) (Math.random() * 900) + 100;
+            codi = (int) (Math.random() * 100) + 900;
         } while (reserves.containsKey(String.valueOf(codi)));
 
         return String.valueOf(codi);
@@ -130,7 +130,7 @@ public class GestioReservesHotel {
 
 
     public static double calcularPreuTotal(String tipusHabitacio,
-                                           ArrayList<String> serveis) {
+                                        ArrayList<String> serveis) {
 
         double preu = preusHabitacions.get(tipusHabitacio);
 
